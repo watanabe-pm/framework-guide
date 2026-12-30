@@ -2,6 +2,8 @@
 
 見た目を見比べ、作るものに合うフレームワークの組み合わせを検討するためのページです。
 
+**公開ページ：** https://watanabe-pm.github.io/framework-guide/
+
 ## 動かし方
 
 Node.js 24 で確認しています。
