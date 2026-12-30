@@ -1,0 +1,54 @@
+# main に反映されたら、確認と変換をして GitHub Pages に公開する。
+# 途中で誤りが見つかると公開まで進まず、前のページがそのまま残る。
+name: GitHub Pages に公開
+
+on:
+  push:
+    branches: [main]
+  # GitHub の Actions 画面から手動でも動かせるようにする
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# 公開の作業が重ならないようにする。動いている公開は途中で止めない
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: 確認と変換
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: データと絞り込みの確認
+        run: npm run check
+      - name: 書き方の確認
+        run: npm run lint
+      - name: 公開用に変換
+        run: npm run build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    name: 公開
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

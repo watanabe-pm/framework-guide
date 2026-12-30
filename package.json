@@ -1,0 +1,42 @@
+{
+  "name": "framework-guide",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "check": "node scripts/check-data.ts",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@fontsource-variable/geist": "^6.0.1",
+    "@fontsource/roboto": "^6.0.1",
+    "@mui/material": "^9.6.0",
+    "@popperjs/core": "^2.11.8",
+    "@tailwindcss/vite": "^4.3.5",
+    "bootstrap": "^5.3.9",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2",
+    "lucide-react": "^1.97.0",
+    "radix-ui": "^1.10.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "shadcn": "^4.24.1",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@types/bootstrap": "^5.2.11",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "oxlint": "^1.98.0",
+    "tw-animate-css": "^1.5.0",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.5"
+  }
+}
